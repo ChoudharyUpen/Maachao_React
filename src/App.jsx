@@ -51,6 +51,23 @@ function App() {
       const result = await response.json();
       console.log("API Response:", result);
 
+      // ❌ Check if error response
+      if (!response.ok) {
+        // Display the message from backend
+        if (result.message) {
+          setErrors({ 
+            quantity: result.message 
+          });
+        } else if (result.error) {
+          setErrors({ 
+            quantity: result.error 
+          });
+        } else {
+          setErrors({ general: "Failed to place order" });
+        }
+        return;
+      }
+
       // ✅ Success
       setSuccess("✅ Order Placed Successfully!");
       setErrors({});
@@ -58,6 +75,7 @@ function App() {
 
     } catch (error) {
       console.error("API Error:", error);
+      setErrors({ general: "Network error. Please try again." });
     }
   } else {
     setErrors(tempErrors);
@@ -114,6 +132,7 @@ function App() {
             Place Order
           </button>
 
+          {errors.general && <p style={styles.error}>{errors.general}</p>}
           {success && <p style={styles.success}>{success}</p>}
         </form>
       </div>
