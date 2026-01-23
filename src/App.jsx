@@ -39,7 +39,7 @@ function App() {
 
   if (Object.keys(tempErrors).length === 0) {
     try {
-      // 🔥 API CALL
+
       const response = await fetch("http://localhost:3000/order", {
         method: "POST",
         headers: {
@@ -51,7 +51,6 @@ function App() {
       const result = await response.json();
       console.log("API Response:", result);
 
-      // ❌ Check if error response
       if (!response.ok) {
         // Display the message from backend
         if (result.message) {
@@ -68,7 +67,7 @@ function App() {
         return;
       }
 
-      // ✅ Success
+    
       setSuccess("✅ Order Placed Successfully!");
       setErrors({});
       setFormData({ productId: "", quantity: "" });
